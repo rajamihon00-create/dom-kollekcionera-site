@@ -64,3 +64,6 @@
 - SEO, раздел artists/ — следующие 25 страниц по алфавиту (medvedeva-ekaterina … ponomareva-natalya): JSON-LD Person (birthDate/deathDate — только точные годы; у mommers-khendrik «около 1623–1693» — только deathDate; у monogrammist-hc, nikitin-valeriy, novikov-i, ponomareva-natalya дат нет) и BreadcrumbList.
   - Переписаны короткие description + og:description по работам на странице: nikitin-valeriy, novikov-i.
 - SEO остановился на: artists/ponomareva-natalya.html (включительно). Следующий запуск — artists/ с pozdeev-andrey.html (осталось 58 страниц художников без JSON-LD и artists/index.html). Ещё страницы с description < 110: ratner, shapiro-yakov, simkin, stenshinskaya, teryushin-sergey, tokmakov-p, vaart-yan-van-de, vedernikov, volkov-yuriy, yakub, zhukov-gleb. Затем about, museum, catalog, visit, salon, главная, events/index (BreadcrumbList).
+
+## 2026-12-22 — правка по просьбе владельца
+- Колесников Степан: «С 1919 года жил в Белграде» → «С 1920 года» на страницах works/kolesnikov-zimniy-oboz.html и artists/kolesnikov-stepan.html. 1919 — год отъезда из России, в Белграде он с 1920-го (письмо Репину от 2.02.1925, pravoslavie.ru/75308.html, Википедия). Обратно на 1919 не менять.
