@@ -13,23 +13,174 @@
 <link rel="icon" type="image/png" href="../assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
+<style>.nav a,main a[href^="tel:"]{white-space:nowrap}@media (min-width:881px) and (max-width:1140px){.nav{gap:clamp(.72rem,1.35vw,1.05rem)}.nav a{font-size:.84rem}.nav .cta{padding:.5rem .8rem}.brand img{height:36px}.brand img.kon{height:27px}.brand{gap:.45rem}.brand .bx{font-size:1.3rem}.top-in{gap:1rem}}#booking{scroll-margin-top:calc(var(--top-h) - 1px)}
+.bk [hidden]{display:none!important}
+.bk .head p a{white-space:nowrap}
+.bk-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25rem);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.bk fieldset{border:0;margin:0 0 2.8rem;padding:0;min-width:0}
+.bk legend{font-family:var(--display);font-weight:500;font-size:1.75rem;line-height:1.1;padding:0;margin-bottom:.9rem}
+.fmt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.1rem .9rem;align-items:center;padding:.8rem 1rem;border:1px solid var(--line);border-bottom-width:0;background:var(--ivory);cursor:pointer;min-height:64px}
+.fmt:last-of-type{border-bottom-width:1px}
+.fmts.one .fmt:not(.on){display:none}.fmts.one .fmt{border-bottom-width:1px}
+.fmt:hover{background:#fffdf8}
+.fmt.on{background:var(--cab);color:var(--on-cab);border-color:var(--cab)}
+.fmt b{font-weight:500;display:block;line-height:1.35}.fmt small{display:block;color:var(--ink-2);font-size:.88rem;line-height:1.45}
+.fmt .v{font-variant-numeric:lining-nums;font-family:var(--display);font-size:1.35rem;white-space:nowrap;color:var(--cab);text-align:right;line-height:1.1}
+.fmt .v small{font-family:var(--sans);font-size:.78rem;margin-top:.2rem}
+.fmt.on small{color:var(--on-cab-2)}.fmt.on .v{color:var(--gold-lt)}
+.bk input[type=radio],.bk input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:1.5px solid var(--ink-2);background:#fff;flex:none;cursor:pointer;display:grid;place-content:center}
+.bk input[type=radio]{border-radius:50%}
+.bk input[type=radio]:checked{border-color:var(--gold-lt);background:var(--cab)}
+.bk input[type=radio]:checked::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--gold-lt)}
+.bk input[type=checkbox]:checked{background:var(--cab);border-color:var(--cab)}
+.bk input[type=checkbox]:checked::after{content:"";width:6px;height:12px;border:solid var(--gold-lt);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.bk :focus-visible{outline:2px solid var(--cab-2);outline-offset:3px}
+.fmt:focus-within:has(:focus-visible){outline:2px solid var(--cab-2);outline-offset:3px;z-index:1;position:relative}
+.fmt input:focus-visible{outline:none}
+.tick{display:flex;gap:.9rem;align-items:flex-start;padding:.7rem 0;cursor:pointer;margin-top:.4rem;line-height:1.5}
+.tick small,.fld small{display:block;color:var(--ink-2);font-size:.9rem}
+.fld small{display:inline;margin-left:.3rem;font-weight:400}
+.bk-link{border:0;background:none;padding:.7rem 0;min-height:44px;font:inherit;color:var(--cab-2);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
+.step{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid var(--line)}
+.step label{line-height:1.35;font-weight:500}.step small{display:block;color:var(--ink-2);font-size:.88rem;font-weight:400}
+.step>div{display:flex;flex:none}
+.sq{width:48px;height:48px;border:1px solid var(--ink-2);background:var(--ivory);color:var(--ink);font:400 1.35rem/1 var(--sans);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.sq:hover:not(:disabled){background:var(--cab);color:var(--on-cab);border-color:var(--cab)}
+.sq:disabled{opacity:.35;cursor:default}
+.step input{width:52px;height:48px;border:1px solid var(--ink-2);border-width:1px 0;border-radius:0;background:#fff;text-align:center;font:500 1.1rem var(--sans);color:var(--ink);padding:0;-moz-appearance:textfield;appearance:textfield}
+.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.bk .hint{color:var(--ink-2);font-size:.92rem;line-height:1.5;margin:.7rem 0 0}.bk .hint:empty{display:none}
+.err{color:#9B1C1C;font-weight:500;font-size:.95rem;margin:.4rem 0 0}
+#bk-when{display:grid;grid-template-columns:minmax(0,22.5rem) minmax(0,1fr);gap:1.4rem 2.2rem;align-items:start}
+.cal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.cal-top b{font-variant-numeric:lining-nums;font-family:var(--display);font-weight:500;font-size:1.45rem}
+.cal-w,.cal-d{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cal-w span{text-align:center;font-size:.84rem;color:var(--ink-2);padding:.2rem 0}
+.day,.time{border:1px solid var(--ink-2);background:var(--ivory);color:var(--ink);font:500 1rem var(--sans);cursor:pointer;padding:0;min-height:46px;font-variant-numeric:tabular-nums}
+.day:hover:not(:disabled),.time:hover:not(:disabled){border-color:var(--cab);background:#fff}
+.day[aria-pressed=true],.time[aria-checked=true]{background:var(--cab);color:var(--gold-lt);border-color:var(--cab)}
+.day:disabled{border-color:transparent;background:none;color:#8b7c77;cursor:default;font-weight:400;text-decoration:line-through;text-decoration-thickness:1px}
+.day.hol:disabled{border:1px dashed #8b7c77;text-decoration:none;color:#6f605b}
+.time:disabled{border-color:var(--line);background:none;color:#8b7c77;cursor:default;font-weight:400}
+.tm-h{font-weight:500;margin:0 0 .6rem;line-height:48px}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
+.fld{margin-bottom:1.2rem}.fld label{display:block;font-weight:500;margin-bottom:.35rem}
+.fld input,.fld textarea,#bk-raw{width:100%;font:400 1.05rem/1.5 var(--sans);color:var(--ink);background:#fff;border:1px solid var(--ink-2);border-radius:0;padding:.7rem .9rem;min-height:52px}
+.fld textarea,#bk-raw{resize:vertical;display:block}
+.fld textarea::placeholder{color:#75655f;opacity:1}
+.fld [aria-invalid=true],.bk input[type=checkbox][aria-invalid=true]{border-color:#9B1C1C;box-shadow:0 0 0 1px #9B1C1C}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bk-note{position:sticky;top:calc(var(--top-h) + 1.2rem)}
+.note{background:var(--ivory);padding:1.7rem 1.8rem 1.8rem;box-shadow:0 18px 34px -24px rgba(30,8,14,.55);border-top:3px solid var(--cab)}
+.note-h{font-size:.95rem;color:var(--ink-2);margin:0 0 .7rem}
+.note-t{font-family:var(--display);font-size:1.32rem;line-height:1.36;white-space:pre-line;overflow-wrap:anywhere;font-variant-numeric:lining-nums}
+.sum{padding:1.1rem 0 1.2rem}
+.sum div{display:flex;justify-content:space-between;gap:1rem;font-size:.95rem;color:var(--ink-2);line-height:1.6}
+.sum .tot{color:var(--ink);align-items:baseline;font-size:1rem;margin-top:.3rem}
+.sum .tot b{font-family:var(--display);font-weight:500;font-size:2.1rem;line-height:1.1;color:var(--cab);white-space:nowrap;font-variant-numeric:lining-nums}
+.sum p{font-size:.9rem;line-height:1.5;color:var(--ink-2);margin:.5rem 0 0}
+#bk-send{width:100%;min-height:58px;font-size:1.08rem}#bk-send[aria-busy=true]{opacity:.7;cursor:progress}
+.bk-res{background:var(--ivory);border-top:3px solid var(--cab);padding:clamp(1.5rem,4vw,2.8rem);max-width:46rem;scroll-margin-top:calc(var(--top-h) + 1rem)}
+.bk-res:focus{outline:none}
+.bk-res h3{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:.7rem}
+.bk-res .acts{margin:1.3rem 0}.bk-res .acts .btn{min-height:52px}
+.bk-res .note-t{border-left:1px solid var(--gold);padding-left:1.2rem;margin:1.4rem 0}
+#bk-raw{margin-top:1rem;font-size:.98rem}
+@media (max-width:1000px){.bk-grid{grid-template-columns:minmax(0,1fr)}.bk-note{position:static}#bk-send{max-width:26rem}}
+@media (max-width:640px){#bk-when{grid-template-columns:minmax(0,1fr)}.tm-h{line-height:1.4}.bk-res .acts{display:grid;grid-template-columns:1fr 1fr}.bk-res .acts .btn{padding-inline:.6rem}#bk-send{max-width:none}
+.fmt{padding:.8rem .8rem}.fmt .v{font-size:1.2rem}.bk fieldset{margin-bottom:2.3rem}}
+.price-card .n a{color:inherit;text-decoration-color:var(--gold)}</style>
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(108378410,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
 <noscript><div><img src="https://mc.yandex.ru/watch/108378410" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://dom-kollekcionera.ru/"}, {"@type": "ListItem", "position": 2, "name": "Посещение", "item": "https://dom-kollekcionera.ru/visit/"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="top"><div class="wrap top-in">
 <a class="brand" href="../" aria-label="Музей «Дом коллекционера» × галерея «Коносьеръ», на главную"><img src="../assets/logo.png" alt="Музей — Дом коллекционера" width="84" height="42"><b class="bx" aria-hidden="true">×</b><img class="kon" src="../assets/konosier.svg" alt="Галерея «Коносьеръ»" width="1988" height="873"></a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-<nav class="nav" id="nav" aria-label="Основное меню"><a href="../about/">О нас</a><a href="../museum/">Залы</a><a href="../catalog/">Каталог</a><a href="../artists/">Художники</a><a href="../events/">События</a><a href="../visit/" aria-current="page">Посещение</a><a class="cta" href="../visit/#booking">Записаться</a></nav>
+<nav class="nav" id="nav" aria-label="Основное меню"><a href="../about/">О нас</a><a href="../museum/">Залы</a><a href="../catalog/">Каталог</a><a href="../artists/">Художники</a><a href="../events/">События</a><a href="../formats/">Форматы</a><a href="../visit/" aria-current="page">Посещение</a><a class="cta" href="../visit/#booking">Записаться</a></nav>
 </div></header>
 <main id="main">
 
 <section class="page-head photo-head"><div class="txt">
  <p class="crumbs"><a href="../">Главная</a> · Посещение</p>
  <h1>Посещение</h1>
- <p class="lead">Москва, Банковский переулок, 2/5. Вход с угла дома, красная дверь под вывеской музея.</p>
+ <p class="lead">Москва, Банковский переулок, 2/5. Вход с угла дома, красная дверь под вывеской музея. Открыто в понедельник, среду, четверг и пятницу, 12:00–20:00.</p>
 </div><div class="img"><img src="../assets/img/vhod.jpg" alt="Вход в музей: красная дверь на углу дома"></div></section>
+<section class="sec paper bk" id="booking"><div class="wrap">
+ <div class="head"><h2>Запись</h2><p>Выберите формат, день и время. Музей ответит на заявку и подтвердит запись. Проще позвонить? <a href="tel:+74956231029">+7 (495) 623-10-29</a>, <a href="tel:+79057050325">+7 (905) 705-03-25</a>, <a href="tel:+79055091649">+7 (905) 509-16-49</a>. Почта <a href="mailto:amare@yandex.ru">amare@yandex.ru</a></p></div>
+ <form class="bk-grid" id="bk" method="post" action="../api/zayavka.php" novalidate hidden>
+  <div class="bk-main">
+   <fieldset id="bk-f"><legend>Что выбираете</legend>
+    <div class="fmts">
+     <label class="fmt"><input type="radio" name="bk-format" value="ekskursiya"><span><b>Экскурсия в группе</b><small>около часа, до 15 человек; взрослому с билетом 800 ₽</small></span><span class="v">+400 ₽<small>к билету, с человека</small></span></label>
+     <label class="fmt"><input type="radio" name="bk-format" value="individualnaya"><span><b>Индивидуальная экскурсия</b><small>около часа, только вы и ваши гости, до 5 человек</small></span><span class="v">+1800 ₽<small>к билетам, за компанию</small></span></label>
+     <label class="fmt"><input type="radio" name="bk-format" value="vladelets"><span><b>Экскурсия с владельцем собрания</b><small>личные истории, закрытые витрины, до 4 человек</small></span><span class="v">5000 ₽<small>за группу</small></span></label>
+     <label class="fmt"><input type="radio" name="bk-format" value="chay"><span><b>Чайная церемония</b><small>час в китайской комнате, до 4 человек</small></span><span class="v">2000 ₽<small>с человека</small></span></label>
+     <label class="fmt"><input type="radio" name="bk-format" value="gosti"><span><b>«В гостях у коллекционера»</b><small>2–2,5 часа, от 4 человек</small></span><span class="v">3500 ₽<small>с человека</small></span></label>
+     <label class="fmt"><input type="radio" name="bk-format" value="kvest"><span><b>Детский квест «Найди артефакт»</b><small>любой возраст, час-два</small></span><span class="v">400 ₽<small>с ребёнка</small></span></label>
+     <label class="fmt"><input type="radio" name="bk-format" value="foto"><span><b>Фотосессия в залах</b><small>2 часа, до 4 человек</small></span><span class="v">3000 ₽<small>за группу</small></span></label>
+     <label class="fmt"><input type="radio" name="bk-format" value="arenda"><span><b>Аренда залов</b><small>музей целиком, все залы</small></span><span class="v">от 8000 ₽<small>в час</small></span></label>
+    </div>
+    <button class="bk-link" type="button" id="bk-all" hidden>Выбрать другой формат</button>
+    <label class="tick"><input type="checkbox" id="bk-gift"><span>Это подарок <small>музей оформит сертификат, он действует полгода со дня выдачи</small></span></label>
+   </fieldset>
+   <fieldset id="bk-g"><legend>Сколько гостей</legend>
+    <div id="bk-tix">
+     <div class="step" data-k="a"><label for="n-a">Взрослые<small>билет 400 ₽</small></label><div><button type="button" class="sq" data-by="-1" aria-label="Взрослые: меньше">−</button><input id="n-a" type="number" inputmode="numeric" min="0" max="15" value="2"><button type="button" class="sq" data-by="1" aria-label="Взрослые: больше">+</button></div></div>
+     <div class="step" data-k="k"><label for="n-k">Дети от 7 до 16 лет<small>билет 200 ₽</small></label><div><button type="button" class="sq" data-by="-1" aria-label="Дети от 7 до 16 лет: меньше">−</button><input id="n-k" type="number" inputmode="numeric" min="0" max="15" value="0"><button type="button" class="sq" data-by="1" aria-label="Дети от 7 до 16 лет: больше">+</button></div></div>
+     <div class="step" data-k="s"><label for="n-s">Студенты и пенсионеры<small>билет 200 ₽</small></label><div><button type="button" class="sq" data-by="-1" aria-label="Студенты и пенсионеры: меньше">−</button><input id="n-s" type="number" inputmode="numeric" min="0" max="15" value="0"><button type="button" class="sq" data-by="1" aria-label="Студенты и пенсионеры: больше">+</button></div></div>
+     <div class="step" data-k="l"><label for="n-l">Бесплатный вход<small>дети до 7 лет, многодетные семьи, люди с инвалидностью</small></label><div><button type="button" class="sq" data-by="-1" aria-label="Бесплатный вход: меньше">−</button><input id="n-l" type="number" inputmode="numeric" min="0" max="15" value="0"><button type="button" class="sq" data-by="1" aria-label="Бесплатный вход: больше">+</button></div></div>
+    </div>
+    <div id="bk-ppl" hidden><div id="bk-gl"><div class="step" data-k="g"><label for="n-g">Гостей</label><div><button type="button" class="sq" data-by="-1" aria-label="Гостей: меньше">−</button><input id="n-g" type="number" inputmode="numeric" min="1" max="99" value="2"><button type="button" class="sq" data-by="1" aria-label="Гостей: больше">+</button></div></div></div></div>
+    <div id="bk-hrs" hidden><div class="step" data-k="h"><label for="n-h">Часов</label><div><button type="button" class="sq" data-by="-1" aria-label="Часов: меньше">−</button><input id="n-h" type="number" inputmode="numeric" min="1" max="8" value="1"><button type="button" class="sq" data-by="1" aria-label="Часов: больше">+</button></div></div></div>
+    <p class="hint" id="bk-lim" aria-live="polite"></p>
+   </fieldset>
+   <fieldset id="bk-d"><legend>День и время</legend>
+    <div id="bk-when">
+     <div class="cal">
+      <div class="cal-top"><button type="button" class="sq" id="bk-prev" aria-label="Предыдущий месяц">←</button><b id="bk-month" aria-live="polite"></b><button type="button" class="sq" id="bk-next" aria-label="Следующий месяц">→</button></div>
+      <div class="cal-w" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+      <div class="cal-d" id="bk-days" role="group" aria-label="День визита"></div>
+     </div>
+     <div class="tm"><p class="tm-h" id="bk-th">Начало</p><div class="times" id="bk-times" role="radiogroup" aria-labelledby="bk-th"></div><p class="hint" id="bk-tn"></p></div>
+    </div>
+    <p class="hint" id="bk-dn"></p>
+    <label class="tick" id="bk-flexl"><input type="checkbox" id="bk-flex"><span>Дату пока не знаю <small>подберём вместе</small></span></label>
+    <p class="err" id="e-date" hidden></p>
+   </fieldset>
+   <fieldset id="bk-c"><legend>Как вам ответить</legend>
+    <div class="fld"><label for="bk-name">Имя</label><input id="bk-name" class="ym-disable-keys" type="text" maxlength="60" autocomplete="name" aria-describedby="e-name"><p class="err" id="e-name" hidden></p></div>
+    <div class="fld"><label for="bk-contact">Телефон или почта</label><input id="bk-contact" class="ym-disable-keys" type="text" maxlength="80" autocomplete="tel" aria-describedby="e-contact"><p class="err" id="e-contact" hidden></p></div>
+    <div class="fld" id="bk-whol" hidden><label for="bk-who">Для кого подарок <small>если имя нужно на сертификате</small></label><input id="bk-who" class="ym-disable-keys" type="text" maxlength="60" autocomplete="off"></div>
+    <div class="fld"><label for="bk-wish">Пожелание <small>если есть</small></label><textarea id="bk-wish" class="ym-disable-keys" rows="3" maxlength="400" placeholder="Например: с нами ребёнок шести лет"></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="bk-dop">Не заполняйте это поле</label><input id="bk-dop" type="text" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore></div>
+    <label class="tick"><input type="checkbox" id="bk-ok" aria-describedby="e-ok"><span>Даю согласие на обработку данных из заявки. <a href="../privacy/" target="_blank" rel="noopener">Как мы это делаем</a></span></label>
+    <p class="err" id="e-ok" hidden></p>
+   </fieldset>
+  </div>
+  <aside class="bk-note" aria-label="Ваша заявка">
+   <div class="note ym-hide-content"><p class="note-h">Записка хозяевам дома</p><div class="note-t" id="bk-text"></div></div>
+   <div class="sum" id="bk-sum"></div>
+   <button class="btn" type="submit" id="bk-send">Отправить заявку</button>
+   <p class="hint" id="bk-st" role="status">Это ещё не запись: музей ответит и подтвердит время.</p>
+  </aside>
+ </form>
+ <div class="bk-res" id="bk-bad" tabindex="-1" hidden>
+  <h3>Заявка не ушла</h3><p id="bk-badt">Сайт не смог её отправить. Ваш текст сохранился, отправьте его сами:</p>
+  <div class="acts"><a class="btn ym-disable-tracklink" id="bk-mail" href="mailto:amare@yandex.ru">Почта</a><a class="btn ym-disable-tracklink" id="bk-tg" href="https://t.me/yusupoffart" target="_blank" rel="noopener noreferrer">Telegram</a><a class="btn" id="bk-tel" href="tel:+74956231029">Позвонить</a><button class="btn line" type="button" id="bk-copy">Скопировать текст</button></div>
+  <p class="hint" id="bk-cst" role="status"></p>
+  <textarea id="bk-raw" class="ym-disable-keys ym-hide-content" rows="9" readonly aria-label="Текст заявки"></textarea>
+  <button class="bk-link" type="button" id="bk-again">Попробовать ещё раз</button>
+ </div>
+ <div class="bk-res" id="bk-good" tabindex="-1" hidden>
+  <h3>Заявка в музее</h3><p>Это ещё не запись. Музей ответит вам по указанному контакту и подтвердит время.</p>
+  <div class="note-t ym-hide-content" id="bk-goodt"></div>
+  <p>Нужно быстрее? Позвоните: <a href="tel:+74956231029">+7 (495) 623-10-29</a></p>
+  <button class="bk-link" type="button" id="bk-new">Отправить ещё одну заявку</button>
+ </div>
+</div></section>
 <section class="sec"><div class="wrap split" style="align-items:start">
  <div><span class="rule"></span><h2>Часы работы</h2>
  <dl class="dl">
@@ -38,24 +189,24 @@
   <div data-until="2027-01-10"><dt>Праздники</dt><dd>Музей закрыт 31 декабря – 3 января и 7⁠–⁠10 января<span>4 и 6 января работаем как обычно, 12:00–20:00. С 11 января обычный график</span></dd></div>
   <div><dt>Экскурсии</dt><dd>Только по предварительной записи<span>около часа, группы до 15 человек</span></dd></div>
  </dl></div>
- <div id="booking"><span class="rule"></span><h2>Запись</h2>
+ <div><span class="rule"></span><h2>Связь</h2>
  <dl class="dl">
   <div><dt>Телефоны</dt><dd><a href="tel:+74956231029">+7 (495) 623-10-29</a><br><a href="tel:+79057050325">+7 (905) 705-03-25</a><br><a href="tel:+79055091649">+7 (905) 509-16-49</a></dd></div>
-  <div><dt>Почта</dt><dd><a href="mailto:amare@yandex.ru?subject=Запись на экскурсию">amare@yandex.ru</a><span>укажите дату, время и число гостей</span></dd></div>
+  <div><dt>Почта</dt><dd><a href="mailto:amare@yandex.ru?subject=Запись на экскурсию">amare@yandex.ru</a></dd></div>
   <div><dt>Новости</dt><dd><a href="https://t.me/connoisseurhouse" target="_blank" rel="noopener">Telegram «Частный взгляд»</a></dd></div>
  </dl></div>
 </div></section>
 <section class="sec paper"><div class="wrap">
- <div class="head"><div><span class="rule"></span><h2>Билеты и экскурсии</h2></div><p>Входной билет даёт доступ ко всем залам. Экскурсия оплачивается дополнительно к билету.</p></div>
+ <div class="head"><div><span class="rule"></span><h2>Билеты и экскурсии</h2></div><p>Входной билет даёт доступ ко всем залам. Групповая и индивидуальная экскурсии оплачиваются дополнительно к билету. К квесту и особым форматам входной билет не нужен.</p></div>
  <div class="prices">
   <div class="price-card"><h3>Входные билеты</h3>
    <div class="row"><span class="n">Взрослый</span><span class="v">400 ₽</span></div><div class="row"><span class="n">Детский<small>от 7 до 16 лет</small></span><span class="v">200 ₽</span></div><div class="row"><span class="n">Студенческий</span><span class="v">200 ₽</span></div><div class="row"><span class="n">Пенсионный</span><span class="v">200 ₽</span></div><div class="row"><span class="n">Семейный<small>2 взрослых и 1–2 ребёнка</small></span><span class="v">800 ₽</span></div><div class="row"><span class="n">Льготный<small>дети до 7 лет, многодетные семьи, люди с инвалидностью</small></span><span class="v free">бесплатно</span></div>
   </div>
   <div class="price-card"><h3>Экскурсии</h3>
-   <div class="row"><span class="n">Групповая<small>с человека, до 15 человек</small></span><span class="v">+400 ₽</span></div><div class="row"><span class="n">Индивидуальная<small>за группу до 5 человек</small></span><span class="v">1800 ₽</span></div><div class="row"><span class="n">Детский квест<small>«Найди артефакт»</small></span><span class="v">400 ₽</span></div>
+   <div class="row"><span class="n"><a href="../formats/ekskursiya.html">Групповая</a><small>с человека, до 15 человек</small></span><span class="v">+400 ₽</span></div><div class="row"><span class="n"><a href="../formats/ekskursiya.html">Индивидуальная</a><small>за группу до 5 человек</small></span><span class="v">1800 ₽</span></div><div class="row"><span class="n"><a href="../formats/detskiy-kvest.html">Детский квест</a><small>«Найди артефакт»; с ребёнка, любой возраст, час-два, входной билет не нужен</small></span><span class="v">400 ₽</span></div>
   </div>
   <div class="price-card vip"><h3>Особые форматы</h3>
-   <div class="row"><span class="n">С владельцем собрания<small>до 4 человек; личные истории, закрытые витрины</small></span><span class="v">5000 ₽</span></div><div class="row"><span class="n">Чайная церемония<small>с человека; лекция 30 минут</small></span><span class="v">2000 ₽</span></div><div class="row"><span class="n">Фотосессия<small>2 часа, до 4 человек</small></span><span class="v">3000 ₽</span></div><div class="row"><span class="n">Аренда залов<small>в час</small></span><span class="v">от 8000 ₽</span></div>
+   <div class="row"><span class="n"><a href="../formats/s-vladeltsem.html">С владельцем собрания</a><small>за группу до 4 человек; личные истории, закрытые витрины</small></span><span class="v">5000 ₽</span></div><div class="row"><span class="n"><a href="../formats/chaynaya-tseremoniya.html">Чайная церемония</a><small>с человека, до 4 человек; длится час, из них лекция 30 минут</small></span><span class="v">2000 ₽</span></div><div class="row"><span class="n"><a href="../formats/v-gostyakh.html">«В гостях у коллекционера»</a><small>с человека, от 4 человек; 2–2,5 часа</small></span><span class="v">3500 ₽</span></div><div class="row"><span class="n"><a href="../formats/fotosessiya.html">Фотосессия</a><small>за группу до 4 человек; 2 часа</small></span><span class="v">3000 ₽</span></div><div class="row"><span class="n"><a href="../formats/arenda-zalov.html">Аренда залов</a><small>в час; музей целиком, все залы</small></span><span class="v">от 8000 ₽</span></div>
   </div>
  </div>
 </div></section>
@@ -88,12 +239,282 @@
 <footer class="foot"><div class="wrap">
 <div class="foot-grid">
 <div><div class="foot-logos"><img src="../assets/logo.png" alt="Музей — Дом коллекционера" width="112" height="56"><b>×</b><img src="../assets/konosier.svg" alt="Галерея «Коносьеръ»" width="1988" height="873"></div><p>Музей и галерея одной семьи собирателей — Марии Юсуповой и Кирилла Белянинова.</p></div>
-<div><h4>Адрес</h4><p>Москва, Банковский переулок, 2/5</p><p>Пн, Ср–Пт 12:00–20:00<br>Вт, Сб и Вс — выходные</p><p><a href="../visit/">Билеты и экскурсии</a></p></div>
+<div><h4>Адрес</h4><p>Москва, Банковский переулок, 2/5</p><p>Пн, Ср–Пт 12:00–20:00<br>Вт, Сб и Вс — выходные</p><p><a href="../visit/">Билеты и экскурсии</a><br><a href="../formats/">Форматы визита</a><br><a href="../gift/">Подарочный визит</a></p></div>
 <div><h4>Разделы</h4><p><a href="../about/">О нас</a><br><a href="../museum/">Залы и собрание</a><br><a href="../catalog/">Каталог работ</a><br><a href="../artists/">Художники</a><br><a href="../events/">События и хроника</a></p></div>
 <div><h4>Связь</h4><p><a href="tel:+74956231029">+7 (495) 623-10-29</a><br><a href="tel:+79057050325">+7 (905) 705-03-25</a><br><a href="tel:+79055091649">+7 (905) 509-16-49</a></p><p><a href="mailto:amare@yandex.ru">amare@yandex.ru</a></p>
 <p><a href="https://t.me/connoisseurhouse" target="_blank" rel="noopener">Telegram «Частный взгляд»</a><br><a href="https://www.instagram.com/art_museum_moscow" target="_blank" rel="noopener">Instagram*</a></p></div>
 </div>
-<div class="legal"><span>© 2026 Музей «Дом коллекционера» × галерея «Коносьеръ»</span><span>* Instagram принадлежит компании Meta, признанной в России экстремистской организацией и запрещённой на территории Российской Федерации.</span></div>
+<div class="legal"><span>© 2026 Музей «Дом коллекционера» × галерея «Коносьеръ»</span><span><a href="../privacy/">Обработка персональных данных</a></span><span>* Instagram принадлежит компании Meta, признанной в России экстремистской организацией и запрещённой на территории Российской Федерации.</span></div>
 </div></footer>
 <script src="../assets/site.js"></script>
+<script>
+(function(){
+'use strict';
+/* ——— правила музея. Те же дни и форматы проверяет api/zayavka.php: меняете здесь, поменяйте и там ——— */
+var OPEN=[1,3,4,5];                                    // Пн, Ср, Чт, Пт
+var CLOSED=[['2026-12-31','2027-01-03'],['2027-01-07','2027-01-10']]; // праздники
+// государственные праздники и переносы 2027 года: день в форме не выбрать, просим уточнить
+var HOL=['2027-02-22','2027-02-23','2027-03-08','2027-05-01','2027-05-03','2027-05-09','2027-05-10','2027-06-12','2027-06-14','2027-11-04','2027-11-05','2027-12-31'];
+var T1=12,T2=19,MONTHS=6;                              // первый и последний сеанс, на сколько месяцев вперёд запись
+var P={a:400,k:200,s:200,fam:800};                     // билеты
+var F={                                                // tix: нужны билеты; per/fix/hour: цена; soft: max только технический, на сайте такого правила нет; nodate: день обсуждаем
+ ekskursiya:{n:'Экскурсия в группе',tix:1,per:400,max:15,lim:'Группа до 15 человек.'},
+ individualnaya:{n:'Индивидуальная экскурсия',tix:1,fix:1800,max:5,lim:'Индивидуальная экскурсия рассчитана на компанию до 5 человек.'},
+ vladelets:{n:'Экскурсия с владельцем собрания',fix:5000,max:4,lim:'Группа до 4 человек.',row:'За группу'},
+ chay:{n:'Чайная церемония',per:2000,max:4,lim:'До 4 человек.',tn:'Церемония длится час. Последний сеанс в 19:00.'},
+ gosti:{n:'«В гостях у коллекционера»',per:3500,min:4,max:15,soft:1,days:[1,3,5],last:17,lim:'Программа для компании от 4 человек.',dn:'Программа бывает по понедельникам, средам и пятницам.',tn:'Программа идёт 2–2,5 часа, начать можно не позже 17:00.'},
+ kvest:{n:'Детский квест «Найди артефакт»',per:400,gl:'Детей',last:18,max:15,soft:1,lim:'Возраст детей и сколько придёт взрослых напишите в пожелании.',tn:'Квест длится час-два, начать можно не позже 18:00.'},
+ foto:{n:'Фотосессия в залах',fix:3000,last:18,max:4,lim:'До 4 человек.',row:'За группу',tn:'Съёмка длится 2 часа, начать можно не позже 18:00.'},
+ arenda:{n:'Аренда залов',hour:8000,max:99,soft:1,nogift:1,nodate:1,lim:'Музей сдаётся целиком. Число гостей обсудим.'}
+};
+var WD=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+var MN=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+var MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+var $=function(i){return document.getElementById(i)}, form=$('bk'); if(!form||!window.fetch||!window.URLSearchParams)return;
+var S={f:'ekskursiya',date:'',time:'',y:0,m:0}, t0=Date.now(), busy=false;
+
+/* ——— даты считаем по Москве ——— */
+function msk(){return new Date(Date.now()+3*36e5)}
+function iso(d){return d.toISOString().slice(0,10)}
+function utc(s){return new Date(s+'T00:00:00Z')}
+var today=iso(msk()), lastDay=(function(){var d=msk(),x=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+MONTHS+1,0));var y=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+MONTHS,d.getUTCDate()));return iso(y<x?y:x)})();
+function lastStart(){return F[S.f].last||T2}
+function hourOk(h,day){return h>=T1&&h<=lastStart()&&(day!==today||h>msk().getUTCHours())}
+function dayOk(s){
+ var wd=utc(s).getUTCDay();
+ if(s<today||s>lastDay||OPEN.indexOf(wd)<0)return false;
+ if(F[S.f].days&&F[S.f].days.indexOf(wd)<0)return false;
+ for(var i=0;i<CLOSED.length;i++)if(s>=CLOSED[i][0]&&s<=CLOSED[i][1])return false;
+ return HOL.indexOf(s)<0&&(s!==today||hourOk(lastStart(),s));
+}
+function human(s){var d=utc(s);return WD[d.getUTCDay()]+', '+d.getUTCDate()+' '+MG[d.getUTCMonth()]+' '+d.getUTCFullYear()}
+function rub(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0₽'}
+function gift(){return $('bk-gift').checked&&!F[S.f].nogift}
+function flex(){return $('bk-flex').checked||!!F[S.f].nodate}
+function one(v){return v.replace(/\s+/g,' ').trim()}
+
+/* ——— счётчики ——— */
+function inp(k){return $('n-'+k)}
+function val(k){var n=parseInt(inp(k).value,10);return isNaN(n)?0:Math.max(0,n)}
+function guests(){return F[S.f].tix?val('a')+val('k')+val('s')+val('l'):val('g')}
+var over=false;
+function clamp(){
+ var f=F[S.f];over=false;
+ if(f.tix){
+  var ov=guests()-f.max,o=['l','s','k','a'];
+  for(var i=0;i<o.length&&ov>0;i++){var c=Math.min(ov,val(o[i]));inp(o[i]).value=val(o[i])-c;ov-=c}
+  ['a','k','s','l'].forEach(function(k){inp(k).value=val(k)});
+  if(!guests())inp('a').value=1;
+ }else{over=val('g')>f.max||(f.hour&&val('h')>8);inp('g').value=Math.min(f.max,Math.max(f.min||1,val('g')))}
+ inp('h').value=Math.min(8,Math.max(1,val('h')));
+}
+function marks(){
+ var f=F[S.f],n=guests(),big=f.soft&&(over||n>=f.max||(f.hour&&val('h')>=8));
+ $('bk-lim').textContent=big?'Нужно больше? Напишите нам в пожелании, обсудим.':(f.lim||'');
+ document.querySelectorAll('.step').forEach(function(s){
+  var k=s.getAttribute('data-k'),v=val(k),b=s.querySelectorAll('button');
+  if(k==='h'){b[0].disabled=v<=1;b[1].disabled=v>=8}
+  else if(k==='g'){b[0].disabled=v<=(f.min||1);b[1].disabled=v>=f.max}
+  else{b[0].disabled=v<=0||n<=1;b[1].disabled=n>=f.max}
+ });
+}
+
+/* ——— цена по прайсу ——— */
+function price(){
+ var f=F[S.f],r=[],n=guests(),t=0;
+ function add(x,c){r.push([x,c]);t+=c}
+ if(f.tix){
+  var a=val('a'),k=val('k'),s=val('s'),fam=Math.min(Math.floor(a/2),Math.ceil(k/2)); // семейный: 2 взрослых и 1–2 ребёнка
+  if(fam)add(fam>1?'Семейные билеты, '+fam:'Семейный билет',fam*P.fam);
+  a-=fam*2;k=Math.max(0,k-fam*2);
+  var rest=a*P.a+k*P.k+s*P.s; if(rest||!fam)add('Входные билеты',rest);
+  add(f.per?'Экскурсия, '+n+' × '+rub(f.per):'Экскурсия за компанию',f.per?f.per*n:f.fix);
+  return{rows:r,sum:t};
+ }
+ if(f.hour){add(val('h')+' ч × '+rub(f.hour),f.hour*val('h'));return{rows:r,sum:t,from:1,note:'Цена в прайсе указана «от». Точную сумму музей назовёт в ответе.'}}
+ if(f.per)add(n+' × '+rub(f.per),f.per*n);else add(f.row,f.fix);
+ return{rows:r,sum:t,note:'Входной билет не нужен.'};
+}
+function priceTxt(p){return(p.from?'от ':'')+rub(p.sum)}
+
+/* ——— записка ——— */
+function plural(n,a,b,c){var x=n%10,y=n%100;return x===1&&y!==11?a:x>1&&x<5&&(y<12||y>14)?b:c}
+function who(){
+ var n=guests(); if(!F[S.f].tix)return String(n);
+ var r=[];if(val('a'))r.push('взрослых '+val('a'));if(val('k'))r.push('детей 7–16 лет '+val('k'));if(val('s'))r.push('студентов и пенсионеров '+val('s'));if(val('l'))r.push('с бесплатным входом '+val('l'));
+ return n+' ('+r.join(', ')+')';
+}
+function text(full){
+ var L=[gift()?'Здравствуйте! Хочу подарить визит в «Дом коллекционера».':'Здравствуйте! Хочу записаться в «Дом коллекционера».'],p=price();
+ L.push('Формат: '+F[S.f].n);
+ if(!gift())L.push('Когда: '+(flex()?'дату подберём вместе':S.date?human(S.date)+(S.time?', '+S.time:''):'…'));
+ L.push((F[S.f].gl||'Гостей')+': '+who());
+ if(F[S.f].hour)L.push('Часов: '+val('h'));
+ L.push('Примерно по прайсу: '+priceTxt(p));
+ if(gift()&&one($('bk-who').value))L.push('Для кого: '+one($('bk-who').value));
+ if(one($('bk-wish').value))L.push('Пожелание: '+one($('bk-wish').value));
+ var nm=one($('bk-name').value),c=one($('bk-contact').value);
+ if(nm||c||full)L.push([nm,c].filter(Boolean).join(', '));
+ return L.join('\n').replace(/\u00a0/g,full?' ':'\u00a0');
+}
+function paint(){
+ marks();
+ $('bk-text').textContent=text();
+ var p=price(),h=p.rows.length>1||(p.rows[0]&&/×/.test(p.rows[0][0]))?p.rows.map(function(r){return'<div><span>'+r[0]+'</span><span>'+rub(r[1])+'</span></div>'}).join(''):'';
+ $('bk-sum').innerHTML=h+'<div class="tot"><span>Примерно по прайсу</span><b>'+priceTxt(p)+'</b></div>'+(p.note?'<p>'+p.note+'</p>':'');
+}
+
+/* ——— календарь ——— */
+function pad(n){return('0'+n).slice(-2)}
+function mkey(y,m){return y*12+m}
+function cal(focus){
+ var y=S.y,m=S.m,box=$('bk-days'),n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),lead=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7,first=null,hs=[];
+ $('bk-month').textContent=MN[m]+' '+y; box.textContent='';
+ var d1=1,td=utc(today);if(y===td.getUTCFullYear()&&m===td.getUTCMonth()){d1=td.getUTCDate()-(td.getUTCDay()+6)%7;if(d1>1)lead=0;else d1=1} // прошедшие недели не показываем
+ for(var i=0;i<lead;i++)box.appendChild(document.createElement('span'));
+ for(var d=d1;d<=n;d++){
+  var s=y+'-'+pad(m+1)+'-'+pad(d),b=document.createElement('button'),ok=dayOk(s);
+  b.type='button';b.className='day';b.textContent=d;b.setAttribute('data-d',s);b.disabled=!ok;b.tabIndex=-1;
+  var hd=HOL.indexOf(s)>=0&&s>=today&&s<=lastDay;if(hd){b.className='day hol';hs.push(d)}
+  b.setAttribute('aria-label',human(s)+(ok?'':hd?', праздник, уточните у нас':', недоступно'));b.setAttribute('aria-pressed',s===S.date?'true':'false');
+  if(ok&&!first)first=b; box.appendChild(b);
+ }
+ if(!flex())$('bk-dn').textContent=S.dn+(hs.length?' '+hs.join(' и ')+' '+MG[m]+': в праздник уточните у нас.':'');
+ var cur=box.querySelector('[data-d="'+(focus||S.date)+'"]:not(:disabled)')||first; if(cur){cur.tabIndex=0;if(focus)cur.focus()}
+ var t=utc(today),l=utc(lastDay);
+ $('bk-prev').disabled=mkey(y,m)<=mkey(t.getUTCFullYear(),t.getUTCMonth());
+ $('bk-next').disabled=mkey(y,m)>=mkey(l.getUTCFullYear(),l.getUTCMonth());
+}
+function go(n){var k=mkey(S.y,S.m)+n;S.y=Math.floor(k/12);S.m=k%12}
+function shift(s,n){var d=utc(s);d.setUTCDate(d.getUTCDate()+n);return iso(d)}
+function times(focus){
+ var box=$('bk-times'),any=null;box.textContent='';
+ for(var h=T1;h<=T2;h++){
+  var b=document.createElement('button'),v=h+':00';b.type='button';b.className='time';b.textContent=v;b.setAttribute('role','radio');
+  b.disabled=!hourOk(h,S.date||'x');b.setAttribute('aria-checked',v===S.time?'true':'false');b.tabIndex=-1;b.setAttribute('data-t',v);
+  if(!b.disabled&&(!any||v===S.time))any=b; box.appendChild(b);
+ }
+ if(any){any.tabIndex=0;if(focus)any.focus()}
+}
+function when(){
+ var f=F[S.f];
+ if(S.date&&!dayOk(S.date)){S.date='';S.time=''}
+ if(S.time&&!hourOk(parseInt(S.time,10),S.date||'x'))S.time='';
+ $('bk-d').hidden=gift(); $('bk-when').hidden=flex();$('bk-flexl').hidden=!!f.nodate;
+ var hol=CLOSED.filter(function(c){return c[1]>=today}).map(function(c){var a=utc(c[0]),b=utc(c[1]),m1=a.getUTCMonth(),m2=b.getUTCMonth();return a.getUTCDate()+(m1!==m2?' '+MG[m1]:'')+(m1!==m2?' – ':'–')+b.getUTCDate()+' '+MG[m2]});
+ $('bk-dn').textContent=S.dn=f.nodate?'День и время обсудим. Если уже знаете, когда вам удобно, напишите в пожелании.':flex()?'':(f.dn||'Во вторник, субботу и воскресенье музей закрыт.')+(hol.length?' В праздники закрыто '+hol.join(' и ')+'.':'');
+ $('bk-tn').textContent=f.tn||'Последний сеанс в 19:00.';
+ cal();times();
+}
+
+/* ——— формат ——— */
+function setFormat(k,keep){
+ S.f=k;var f=F[k];
+ document.querySelectorAll('.fmt').forEach(function(l){var i=l.querySelector('input'),on=i.value===k;i.checked=on;l.classList.toggle('on',on)});
+ $('bk-gift').disabled=!!f.nogift;$('bk-gift').closest('label').hidden=!!f.nogift;
+ $('bk-tix').hidden=!f.tix;$('bk-ppl').hidden=!!f.tix;$('bk-hrs').hidden=!f.hour;document.querySelector('#bk-gl label').textContent=f.gl||'Гостей';
+ if(!keep&&!f.tix&&f.min&&val('g')<f.min)inp('g').value=f.min;
+ clamp();$('bk-whol').hidden=!gift();when();paint();
+}
+
+/* ——— ошибки ——— */
+function err(id,msg,el){var e=$('e-'+id);e.textContent=msg||'';e.hidden=!msg;if(el){if(msg)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid')}return!!msg}
+function contactOk(v){v=v.trim();var d=v.replace(/\D/g,'');return /^[^\s@<>",;:]+@[^\s@<>",;:]+\.[^\s@<>",;:]{2,}$/.test(v)||(/^[+\d][\d\s().\-]+$/.test(v)&&d.length>=10&&d.length<=15)}
+function check(){
+ var bad=null,n=$('bk-name'),c=$('bk-contact'),o=$('bk-ok');
+ if(err('date',gift()||flex()?'':!S.date?'Выберите день или отметьте, что дату пока не знаете.':!S.time?'Выберите время.':''))bad=!S.date?($('bk-days').querySelector('[tabindex="0"]')||$('bk-flex')):$('bk-times').querySelector('[tabindex="0"]');
+ if(err('name',one(n.value)?'':'Напишите, как к вам обращаться.',n))bad=bad||n;
+ if(err('contact',contactOk(c.value)?'':'Нужен телефон или адрес почты, иначе музей не сможет ответить.',c))bad=bad||c;
+ if(err('ok',o.checked?'':'Без согласия музей не может взять ваши данные. Можно просто позвонить.',o))bad=bad||o;
+ if(bad)bad.focus();return!bad;
+}
+
+/* ——— отправка ——— */
+function goal(n){try{if(window.ym)ym(108378410,'reachGoal',n,{format:S.f,podarok:gift()?1:0})}catch(e){}}
+function data(){
+ var p=price(),f=F[S.f];
+ return{format:S.f,podarok:gift(),data:gift()||flex()?'':S.date,vremya:gift()||flex()?'':S.time,
+  gosti:f.tix?{a:val('a'),k:val('k'),s:val('s'),l:val('l')}:{g:val('g')},chasy:f.hour?val('h'):0,summa:p.sum,
+  imya:one($('bk-name').value),kontakt:one($('bk-contact').value),komu:gift()?one($('bk-who').value):'',pozhelanie:$('bk-wish').value.trim(),
+  soglasie:$('bk-ok').checked,dop:$('bk-dop').value,ms:Date.now()-t0};
+}
+function busyOn(b){busy=b;var s=$('bk-send');s.setAttribute('aria-busy',b?'true':'false');s.textContent=b?'Отправляем…':'Отправить заявку'}
+function swap(id){form.hidden=id!=='bk';$('bk-bad').hidden=id!=='bk-bad';$('bk-good').hidden=id!=='bk-good';if(id!=='bk'){var e=$(id);e.scrollIntoView({block:'start'});e.focus({preventScroll:true})}}
+function fallback(msg){
+ var t=text(true),u=encodeURIComponent(t.replace(/\n/g,'\r\n'));
+ $('bk-badt').textContent=msg||'Сайт не смог её отправить. Ваш текст сохранился, отправьте его сами:';
+ $('bk-raw').value=t;$('bk-cst').textContent='';
+ $('bk-mail').href='mailto:amare@yandex.ru?subject='+encodeURIComponent('Заявка: '+F[S.f].n)+'&body='+u;
+ $('bk-tg').href='https://t.me/yusupoffart?text='+encodeURIComponent(t);
+ swap('bk-bad');goal('zayavka_ne_ushla');
+}
+form.addEventListener('submit',function(e){
+ e.preventDefault(); if(busy||!check())return;
+ busyOn(true);
+ var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},25000);
+ fetch(form.getAttribute('action'),{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(data()),signal:ac?ac.signal:undefined})
+ .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{s:r.status,j:j}})})
+ .then(function(r){
+  clearTimeout(tm);busyOn(false);
+  if(r.s===200&&r.j.ok===true){$('bk-goodt').textContent=text();swap('bk-good');goal('zayavka_otpravlena');return}
+  fallback(r.s===429?'Сейчас заявок слишком много, и сайт взял паузу. Текст сохранился, отправьте его сами:':'');
+ }).catch(function(){clearTimeout(tm);busyOn(false);fallback('Сайт не дождался ответа, и мы не знаем, дошла ли заявка. Чтобы не гадать, отправьте текст сами:')});
+});
+function copy(){
+ var r=$('bk-raw'),ok=function(){$('bk-cst').textContent='Текст скопирован.'},no=function(){r.focus();r.select();var c=false;try{c=document.execCommand('copy')}catch(e){}if(c)ok();else $('bk-cst').textContent='Выделите текст ниже и скопируйте его.'};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(r.value).then(ok,no);else no();
+}
+$('bk-copy').addEventListener('click',function(){copy();goal('zapas_kopiya')});
+$('bk-mail').addEventListener('click',function(){copy();goal('zapas_pochta')});
+$('bk-tg').addEventListener('click',function(){copy();$('bk-cst').textContent='Текст скопирован. Если в Telegram поле пустое, вставьте его туда.';goal('zapas_telegram')});
+document.querySelectorAll('#booking a[href^="tel:"]').forEach(function(a){a.addEventListener('click',function(){goal('zvonok')})});
+$('bk-again').addEventListener('click',function(){$('bk-dop').value='';swap('bk');$('bk-send').focus()});
+$('bk-new').addEventListener('click',function(){$('bk-wish').value='';$('bk-who').value='';S.date='';S.time='';$('bk-ok').checked=false;swap('bk');when();paint();form.querySelector('.fmt.on input').focus()});
+
+/* ——— события формы ——— */
+form.addEventListener('change',function(e){
+ var t=e.target;
+ if(t.name==='bk-format')setFormat(t.value);
+ else if(t.id==='bk-gift'||t.id==='bk-flex'){$('bk-whol').hidden=!gift();err('date','');when();paint()}
+ else if(/^n-/.test(t.id)){clamp();when();paint()}
+ else if(t.id==='bk-ok')err('ok','',t);
+});
+form.addEventListener('input',function(e){
+ var id=e.target.id;if(id==='bk-name')err('name','',e.target);if(id==='bk-contact')err('contact','',e.target);
+ if(/^bk-(name|contact|who|wish)$/.test(id))paint();
+});
+form.addEventListener('keydown',function(e){
+ if(e.key==='Enter'&&/^n-/.test(e.target.id)){e.preventDefault();clamp();when();paint()}
+});
+document.querySelectorAll('.step button').forEach(function(b){b.addEventListener('click',function(){
+ var k=b.closest('.step').getAttribute('data-k');inp(k).value=val(k)+ +b.getAttribute('data-by');clamp();if(k==='h')when();paint();
+})});
+$('bk-prev').addEventListener('click',function(){go(-1);cal()});
+$('bk-next').addEventListener('click',function(){go(1);cal()});
+$('bk-days').addEventListener('click',function(e){var b=e.target.closest('.day');if(!b||b.disabled)return;S.date=b.getAttribute('data-d');err('date','');when();var x=$('bk-days').querySelector('[data-d="'+S.date+'"]');if(x)x.focus();paint()});
+$('bk-days').addEventListener('keydown',function(e){
+ var n={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!n||!e.target.getAttribute('data-d'))return;e.preventDefault();
+ var s=shift(e.target.getAttribute('data-d'),n),i=0,st=n;
+ while(!dayOk(s)&&s>=today&&s<=lastDay&&i++<60)s=shift(s,st);
+ if(!dayOk(s))return;var d=utc(s);S.y=d.getUTCFullYear();S.m=d.getUTCMonth();cal(s);
+});
+$('bk-times').addEventListener('click',function(e){var b=e.target.closest('.time');if(!b||b.disabled)return;S.time=b.getAttribute('data-t');err('date','');times(true);paint()});
+$('bk-times').addEventListener('keydown',function(e){
+ var n={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];if(!n)return;e.preventDefault();
+ var l=[].slice.call($('bk-times').querySelectorAll('.time:not(:disabled)')),i=l.indexOf(e.target);if(i<0)return;S.time=l[(i+n+l.length)%l.length].getAttribute('data-t');times(true);paint();
+});
+$('bk-all').addEventListener('click',function(){document.querySelector('.fmts').classList.remove('one');this.hidden=true;form.querySelector('.fmt.on input').focus()});
+
+/* ——— старт: формат из ссылки ?format=chay&gift=1#booking ——— */
+var q=new URLSearchParams(location.search),k=q.get('format'),known=Object.prototype.hasOwnProperty.call(F,k||'');
+$('bk-gift').checked=q.get('gift')==='1';
+var d0=utc(today);S.y=d0.getUTCFullYear();S.m=d0.getUTCMonth();
+form.hidden=false;
+setFormat(known?k:'ekskursiya');
+if(!$('bk-days').querySelector('.day:not(:disabled)')&&!$('bk-next').disabled){go(1);cal()}
+if(known){document.querySelector('.fmts').classList.add('one');$('bk-all').hidden=false}
+if(location.hash==='#booking')$('booking').scrollIntoView();
+})();
+</script>
+
 </body></html>

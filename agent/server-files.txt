@@ -99,10 +99,12 @@ assets/img/zal-4886-s.jpg
 assets/img/zal-4887-s.jpg
 assets/img/zal-4888-s.jpg
 assets/img/zal-4889-s.jpg
+assets/img/zal-4889.jpg
 assets/img/zal-4891-s.jpg
 assets/img/zal-4954-s.jpg
 assets/img/zal-4956-s.jpg
 assets/img/zal-4957-s.jpg
+assets/img/zal-4957.jpg
 assets/img/zal-4958-s.jpg
 assets/img/zal-4960-s.jpg
 assets/img/zal-4962-s.jpg
